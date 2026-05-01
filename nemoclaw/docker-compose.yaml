@@ -1,0 +1,31 @@
+services:
+  app:
+    container_name: "application-server"
+    build:
+      context: .
+    user: "nemoclaw:${DOCKER_GID}"
+    restart: always
+    volumes:
+      - .:/workspace:cached
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /etc/group:/etc/host-group
+      - /etc/docker:/home/nemoclaw/.docker
+      - nemoclaw-data:/home/nemoclaw/data
+    ports:
+      - "8888:8888"
+    networks:
+      - app-network
+    cap_add:
+      - SYS_ADMIN
+    devices:
+      - /dev/fuse
+    security_opt:
+      - apparmor:unconfined
+    command: ttyd --port 8888 --writable bash
+
+volumes:
+  nemoclaw-data:
+
+networks:
+  app-network:
+    external: true

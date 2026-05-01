@@ -1,0 +1,20 @@
+{
+  "id": "nemoclaw",
+  "version": "1.0.0",
+  "name": "nemoclaw",
+  "description": "NemoClaw: Secure AI agent stack with OpenClaw and NVIDIA OpenShell",
+  "options": {
+    "cloud": {
+      "type": "string",
+      "enum": ["gcp", "aws"],
+      "default": "gcp",
+      "description": "Cloud provider (gcp or aws)"
+    },
+    "login": {
+      "type": "string",
+      "description": "Whether to log in to workbench CLI",
+      "proposals": ["true", "false"],
+      "default": "false"
+    }
+  }
+}
